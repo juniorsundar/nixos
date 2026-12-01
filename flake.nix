@@ -102,6 +102,7 @@
       };
 
       emacs-mirror-overlay = import ./overlays/emacs-mirror.nix;
+      antigravity-cli-overlay = import ./overlays/antigravity-cli.nix;
 
       # Helper function to create a NixOS system
       mkNixosSystem =
@@ -211,6 +212,7 @@
           extraOverlays = [
             emacs-overlay.overlays.default
             emacs-mirror-overlay
+            antigravity-cli-overlay
             neovim-overlay.overlays.default
             inputs.ghostty.overlays.default
           ];
@@ -233,6 +235,7 @@
           extraOverlays = [
             emacs-overlay.overlays.default
             emacs-mirror-overlay
+            antigravity-cli-overlay
             neovim-overlay.overlays.default
           ];
           extraModules = [
@@ -254,10 +257,10 @@
           extraOverlays = [
             emacs-overlay.overlays.default
             emacs-mirror-overlay
+            antigravity-cli-overlay
             neovim-overlay.overlays.default
           ];
           extraModules = [
-            ./modules/applications/chatgpt-codex.nix
             ./modules/applications/pi.nix
             ./modules/applications/pi-web.nix
             ./modules/desktop-managers/plasma6.nix
@@ -282,6 +285,7 @@
         extraOverlays = [
           emacs-overlay.overlays.default
           emacs-mirror-overlay
+          antigravity-cli-overlay
         ];
         extraModules = [
           ./users/personal/homebrew.nix
@@ -296,6 +300,7 @@
             overlays = [
               emacs-overlay.overlays.default
               emacs-mirror-overlay
+              antigravity-cli-overlay
             ];
             config = {
               allowUnfree = true;
