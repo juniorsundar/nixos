@@ -222,7 +222,6 @@
             ./modules/desktop-managers/plasma6.nix
             ./modules/hardware/nvidia.nix
             ./modules/services/cliproxyapi.nix
-            ./modules/services/omniroute.nix
             ./modules/sound/pipewire.nix
             ./modules/virtualisation/docker.nix
           ];
@@ -244,7 +243,6 @@
             ./modules/hardware/fingerprint.nix
             ./modules/sound/pipewire.nix
             ./modules/services/cliproxyapi.nix
-            ./modules/services/omniroute.nix
             ./modules/applications/pi.nix
             ./modules/applications/pi-web.nix
             ./modules/virtualisation/docker.nix
@@ -272,7 +270,6 @@
             ./modules/hardware/nxp-mcu-link.nix
             ./modules/printers/kyocera.nix
             ./modules/services/cliproxyapi.nix
-            ./modules/services/omniroute.nix
             ./modules/sound/pipewire.nix
             ./modules/virtualisation/docker.nix
             ./modules/virtualisation/libvirtd.nix
