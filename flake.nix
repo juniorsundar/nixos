@@ -71,11 +71,6 @@
 
     wezterm.url = "github:wezterm/wezterm?dir=nix";
     forgejo-cli.url = "git+https://codeberg.org/forgejo-contrib/forgejo-cli";
-
-    cliproxyapi = {
-      url = "github:benjaminkitt/nix-cliproxyapi";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   nixConfig = {
