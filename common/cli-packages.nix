@@ -54,6 +54,6 @@ with pkgs;
   mosh
   libreoffice-stable
   tree-sitter
-  vscodium
-
+  vscode
+  zed-editor
 ]
