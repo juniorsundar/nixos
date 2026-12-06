@@ -41,12 +41,17 @@ in
   # /etc/profile.d/nix.sh only adds it for bash login shells, not zsh.
   home.sessionPath = [ "/nix/var/nix/profiles/default/bin" ];
 
-  # HM owns ~/.zshrc (so direnv etc. can hook in); the real config stays in dotfiles.
+  # HM owns ~/.zshrc and ~/.zprofile (so direnv etc. can hook in); the real config stays in dotfiles.
+  # Keep ~/.local/bin inline in both so installers (e.g. Hermes Agent) see it via grep instead of failing on read-only symlinks.
   programs.zsh = {
     enable = true;
     enableCompletion = false; # dotfiles .zshrc runs compinit itself
     envExtra = ''[ -r "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"'';
-    initContent = ''[ -r "$HOME/dotfiles/zsh/.zshrc" ] && source "$HOME/dotfiles/zsh/.zshrc"'';
+    profileExtra = ''case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac'';
+    initContent = ''
+      case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
+      [ -r "$HOME/dotfiles/zsh/.zshrc" ] && source "$HOME/dotfiles/zsh/.zshrc"
+    '';
   };
 
   programs.direnv = {
