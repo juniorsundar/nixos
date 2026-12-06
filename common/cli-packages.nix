@@ -32,6 +32,7 @@ with pkgs;
   nixfmt
   nh
   gh
+  gws
   claude-code
   codex
   antigravity-cli
