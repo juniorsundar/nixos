@@ -10,7 +10,6 @@
       ];
     };
     hostName = "juniorsundar";
-    # wireless.enable = true;
   };
 
   programs.steam = {

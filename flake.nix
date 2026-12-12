@@ -218,7 +218,7 @@
           ];
           extraModules = [
             ./modules/applications/pi.nix
-            ./modules/applications/pi-web.nix
+            ./modules/applications/pichamber.nix
             ./modules/desktop-managers/plasma6.nix
             ./modules/hardware/nvidia.nix
             ./modules/services/cliproxyapi.nix
@@ -244,7 +244,7 @@
             ./modules/sound/pipewire.nix
             ./modules/services/cliproxyapi.nix
             ./modules/applications/pi.nix
-            ./modules/applications/pi-web.nix
+            ./modules/applications/pichamber.nix
             ./modules/virtualisation/docker.nix
           ];
         };
@@ -262,7 +262,7 @@
           ];
           extraModules = [
             ./modules/applications/pi.nix
-            ./modules/applications/pi-web.nix
+            ./modules/applications/pichamber.nix
             ./modules/desktop-managers/plasma6.nix
             ./modules/functionality/sidecar-tailscale.nix
             ./modules/hardware/dual_graphics.nix
