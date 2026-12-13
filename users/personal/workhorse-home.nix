@@ -30,8 +30,8 @@ in
     gpu.nvidia = {
       # Version must match Ubuntu's driver exactly (nvidia-smi).
       enable = true;
-      version = "595.99.02";
-      sha256 = "sha256-6HR3lYv3YwcFSTJL1a1slI66btIQ5EAFs+/4SUD24ew=";
+      version = "620.73.04";
+      sha256 = "sha256-tfLi1dqENbMlOTBAFbib9+si/grsjNaQW3puip+bjxs=";
     };
   };
 
