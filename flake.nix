@@ -315,6 +315,7 @@
 
             # Extra modules (home-manager modules only, not NixOS ones)
             ./modules/applications/pi.nix
+            ./modules/applications/pichamber.nix
             ./modules/services/cliproxyapi.nix
           ];
         };

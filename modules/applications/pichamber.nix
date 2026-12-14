@@ -2,11 +2,14 @@
   config,
   lib,
   pkgs,
+  options,
   ...
 }:
 
 let
+  isHomeManager = options ? home;
   cfg = config.services.pichamber;
+  hmEnvFile = "${config.home.homeDirectory}/.config/pichamber/env";
   version = "1.1.3";
 
   # The npm tarball ships the prebuilt UI (dist/) but no lockfile, so we keep
@@ -86,41 +89,86 @@ in
     };
   };
 
-  config = lib.mkIf cfg.enable {
-    environment.systemPackages = [ pichamber ];
-    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.port ];
+  # Works as both a NixOS and a home-manager module.
+  # Keys under `config` are chosen lazily to avoid infinite recursion on `options`.
+  config =
+    if isHomeManager then
+      lib.mkIf cfg.enable {
+        home.packages = [ pichamber ];
 
-    systemd.services.pichamber = {
-      description = "PiChamber - web workspace for the pi coding agent";
-      wantedBy = [ "multi-user.target" ];
-      wants = [ "network-online.target" ];
-      after = [ "network-online.target" ];
-      # bash and git are used by the agent's shell tool, terminal and git features.
-      # The system profile comes last so MCP servers configured with
-      # `uvx`/`npx` resolve the same tools a login shell sees (systemd appends /bin).
-      path = (with pkgs; [
-        bash
-        coreutils
-        git
-        nodejs_22
-      ]) ++ [ "/run/current-system/sw" ];
-      environment = {
-        NODE_ENV = "production";
-        HOME = config.users.users.${cfg.user}.home;
+        systemd.user.services.pichamber = {
+          Unit = {
+            Description = "PiChamber - web workspace for the pi coding agent";
+            After = [ "network.target" ];
+            ConditionPathExists = hmEnvFile;
+          };
+          Service = {
+            WorkingDirectory = config.home.homeDirectory;
+            Environment = [
+              "NODE_ENV=production"
+              "HOME=${config.home.homeDirectory}"
+              # bash and git are used by the agent's shell tool, terminal and git features.
+              # User/system profiles follow so MCP servers (`uvx`/`npx`) match a login shell.
+              "PATH=${
+                lib.makeBinPath (
+                  with pkgs;
+                  [
+                    bash
+                    coreutils
+                    git
+                    nodejs_22
+                  ]
+                )
+              }:${config.home.homeDirectory}/.local/bin:${config.home.profileDirectory}/bin:/nix/var/nix/profiles/default/bin:/usr/local/bin:/usr/bin:/bin"
+            ];
+            # Must stay a string: a Nix path literal would be copied into the world-readable store.
+            # Create it yourself (0600, `PICHAMBER_UI_PASSWORD=...`); the unit stays inactive without it.
+            # install -d -m 0700 ~/.config/pichamber
+            # (umask 077 && printf 'PICHAMBER_UI_PASSWORD=your-password-here\n' > ~/.config/pichamber/env)
+            EnvironmentFile = hmEnvFile;
+            ExecStart = "${lib.getExe pichamber} serve --foreground --host ${cfg.host} --port ${toString cfg.port}";
+            Restart = "on-failure";
+            RestartSec = 5;
+          };
+          Install.WantedBy = [ "default.target" ];
+        };
+      }
+    else
+      lib.mkIf cfg.enable {
+        environment.systemPackages = [ pichamber ];
+        networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.port ];
+
+        systemd.services.pichamber = {
+          description = "PiChamber - web workspace for the pi coding agent";
+          wantedBy = [ "multi-user.target" ];
+          wants = [ "network-online.target" ];
+          after = [ "network-online.target" ];
+          # bash and git are used by the agent's shell tool, terminal and git features.
+          # The system profile comes last so MCP servers configured with
+          # `uvx`/`npx` resolve the same tools a login shell sees (systemd appends /bin).
+          path = (with pkgs; [
+            bash
+            coreutils
+            git
+            nodejs_22
+          ]) ++ [ "/run/current-system/sw" ];
+          environment = {
+            NODE_ENV = "production";
+            HOME = config.users.users.${cfg.user}.home;
+          };
+          serviceConfig = {
+            User = cfg.user;
+            WorkingDirectory = config.users.users.${cfg.user}.home;
+            # The password comes from PICHAMBER_UI_PASSWORD in the EnvironmentFile.
+            ExecStart = "${lib.getExe pichamber} serve --foreground --host ${cfg.host} --port ${toString cfg.port}";
+            Restart = "on-failure";
+            RestartSec = 5;
+            # Must stay a string: a Nix path literal would be copied into the world-readable store.
+            # Create it yourself (root:root 0600, `PICHAMBER_UI_PASSWORD=...`); the unit fails to start without it.
+            # sudo install -m 0600 -o root -g root /dev/null /etc/pichamber.env
+            # sudo sh -c 'echo "PICHAMBER_UI_PASSWORD=your-password-here" > /etc/pichamber.env'
+            EnvironmentFile = "/etc/pichamber.env";
+          };
+        };
       };
-      serviceConfig = {
-        User = cfg.user;
-        WorkingDirectory = config.users.users.${cfg.user}.home;
-        # The password comes from PICHAMBER_UI_PASSWORD in the EnvironmentFile.
-        ExecStart = "${lib.getExe pichamber} serve --foreground --host ${cfg.host} --port ${toString cfg.port}";
-        Restart = "on-failure";
-        RestartSec = 5;
-        # Must stay a string: a Nix path literal would be copied into the world-readable store.
-        # Create it yourself (root:root 0600, `PICHAMBER_UI_PASSWORD=...`); the unit fails to start without it.
-        # sudo install -m 0600 -o root -g root /dev/null /etc/pichamber.env
-        # sudo sh -c 'echo "PICHAMBER_UI_PASSWORD=your-password-here" > /etc/pichamber.env'
-        EnvironmentFile = "/etc/pichamber.env";
-      };
-    };
-  };
 }
