@@ -32,11 +32,11 @@
     };
 
     neovim-overlay = {
-      url = "github:nix-community/neovim-nightly-overlay?ref=ec30eb6e2032509b15c535c122f31da2021f3481";
+      url = "github:nix-community/neovim-nightly-overlay?ref=5d889dc832c72a3223e298931a2787edfc58d6b7";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    ghostty.url = "github:ghostty-org/ghostty?ref=cf0ab14aed55315a53de668bc1bbcf4a13ce0ddd";
+    ghostty.url = "github:ghostty-org/ghostty?ref=5a4fa5eb335133a856d44c4929dfd7c8ca81cf0e";
 
     homebrew-emacs-plus = {
       url = "github:d12frosted/homebrew-emacs-plus";
@@ -54,6 +54,11 @@
 
     pi = {
       url = "github:earendil-works/pi";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    opencode = {
+      url = "github:anomalyco/opencode";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -217,6 +222,7 @@
             inputs.ghostty.overlays.default
           ];
           extraModules = [
+            ./modules/applications/opencode.nix
             ./modules/applications/pi.nix
             ./modules/applications/pichamber.nix
             ./modules/desktop-managers/plasma6.nix
@@ -243,6 +249,7 @@
             ./modules/hardware/fingerprint.nix
             ./modules/sound/pipewire.nix
             ./modules/services/cliproxyapi.nix
+            ./modules/applications/opencode.nix
             ./modules/applications/pi.nix
             ./modules/applications/pichamber.nix
             ./modules/virtualisation/docker.nix
@@ -261,6 +268,7 @@
             neovim-overlay.overlays.default
           ];
           extraModules = [
+            ./modules/applications/opencode.nix
             ./modules/applications/pi.nix
             ./modules/applications/pichamber.nix
             ./modules/desktop-managers/plasma6.nix
@@ -314,6 +322,7 @@
             ./users/personal/workhorse-home.nix
 
             # Extra modules (home-manager modules only, not NixOS ones)
+            ./modules/applications/opencode.nix
             ./modules/applications/pi.nix
             ./modules/applications/pichamber.nix
             ./modules/services/cliproxyapi.nix
