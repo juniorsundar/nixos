@@ -58,7 +58,7 @@
     };
 
     opencode = {
-      url = "github:anomalyco/opencode";
+      url = "github:anomalyco/opencode?ref=b38527ecc12ee64e279e21dcc8af9fad1a2c258b";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

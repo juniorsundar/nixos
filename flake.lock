@@ -20,11 +20,11 @@
     "dank-qml-common": {
       "flake": false,
       "locked": {
-        "lastModified": 1797344835,
-        "narHash": "sha256-FMbnZYDasjHkNdytzEYY8xBOoZBN8zqvFXEBTYkPxKo=",
+        "lastModified": 1797360255,
+        "narHash": "sha256-uefdI9q6ueRyXpjQPNEPhhtTdvBTQyDaVQ3szlQIMGY=",
         "owner": "duxlabs-dev",
         "repo": "dux-qml-common",
-        "rev": "124672cff9983ef31d8c9478dd7df4b6e84961b3",
+        "rev": "139bd75926639578672aff54eda6cb1a8220c094",
         "type": "github"
       },
       "original": {
@@ -36,18 +36,18 @@
     "dms": {
       "inputs": {
         "dank-qml-common": "dank-qml-common",
-        "dux-qt-base": "dux-qt-base",
+        "dux-qt-runtime": "dux-qt-runtime",
         "flake-compat": "flake-compat",
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1797350723,
-        "narHash": "sha256-Vv+aDfh9/a5F+7pTkPCkh11NrKcnpbJV1wPVmM9+JUw=",
+        "lastModified": 1797398323,
+        "narHash": "sha256-8pT6rZ6ETMuwdxOCFlybmkRMQa8tOHc4Gtb7iJn+RkY=",
         "owner": "AvengeMedia",
         "repo": "DankMaterialShell",
-        "rev": "49f3c39d53ebf8e621ba8ca3f2640665160687b2",
+        "rev": "c8f8fb5cafaa0a2f0e1d4d8ba71837bb647e8de7",
         "type": "github"
       },
       "original": {
@@ -76,7 +76,7 @@
         "type": "github"
       }
     },
-    "dux-qt-base": {
+    "dux-qt-runtime": {
       "inputs": {
         "nixpkgs": [
           "dms",
@@ -84,16 +84,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1797343474,
-        "narHash": "sha256-wfuNpPMqY5aCT5zFQ8nCp+RqIxJYLMIprNQ3Hfk4yVE=",
+        "lastModified": 1797389818,
+        "narHash": "sha256-tDUfRAeEou4L3sUgBH+jWcP/yMY3xkl7RkqrEQVIBiY=",
         "owner": "duxlabs-dev",
-        "repo": "dux-qt-base",
-        "rev": "12a2de695cb06eb8fdf6496678d73482060eae4a",
+        "repo": "dux-qt-runtime",
+        "rev": "1e4dee0527af4718b30093e6d2d5c5992ed857b3",
         "type": "github"
       },
       "original": {
         "owner": "duxlabs-dev",
-        "repo": "dux-qt-base",
+        "repo": "dux-qt-runtime",
         "type": "github"
       }
     },
@@ -178,11 +178,11 @@
         "utils": "utils"
       },
       "locked": {
-        "lastModified": 1796819719,
-        "narHash": "sha256-O51uWAUs7xQ2J5aGJG9EHdK6lB0RIDk0p71kcr/Ci5Y=",
+        "lastModified": 1797352252,
+        "narHash": "sha256-x2mrwsqPkjbUmo3/Qwf00g+py/b1bnRO8JP/pcphB+A=",
         "ref": "refs/heads/main",
-        "rev": "2573cca3645b16475605c9baa06f9a1be695a0e2",
-        "revCount": 1223,
+        "rev": "579cbaec548f7845884bb6c60ae9e391fdcf47be",
+        "revCount": 1231,
         "type": "git",
         "url": "https://codeberg.org/forgejo-contrib/forgejo-cli"
       },
@@ -277,11 +277,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797319809,
-        "narHash": "sha256-T/W6s4fheYYbXMl5tEBDze285vLfC+EenwV7xyW8bRU=",
+        "lastModified": 1797372053,
+        "narHash": "sha256-SnH10KmTFiuQ/Tih/PLlodIQgxmX3IPPQ4m3S61WWPA=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "e2161c597c8ffcb518c28dd47bbd16db28a7cc9c",
+        "rev": "14c7e02fed7854dc7b5deb2c146e0baa529cbc77",
         "type": "github"
       },
       "original": {
@@ -293,11 +293,11 @@
     "homebrew-cask": {
       "flake": false,
       "locked": {
-        "lastModified": 1797349559,
-        "narHash": "sha256-y0DmB9Quok5qBfET2f3M+AGK4gXZ+euyIHT15KK2ysY=",
+        "lastModified": 1797391295,
+        "narHash": "sha256-en4YS4kwtUD9hFFspP7VwChZ49S2TReI0Wvo4Uu+S58=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "dffe2471213b07a232b5b070d216e3070bfdc1ee",
+        "rev": "92cd67acf9e6078255bc3e634ed002cfb1ad0ffd",
         "type": "github"
       },
       "original": {
@@ -309,11 +309,11 @@
     "homebrew-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1797350525,
-        "narHash": "sha256-+o7WwT9eq9gsCyzmwNIpEFHGaOf7hbn6q4vUFw09p4o=",
+        "lastModified": 1797398811,
+        "narHash": "sha256-Sl60mNRleVxS9ibOxrdWMp8QzsVzDdKtBDlukep8FUE=",
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "rev": "72107a4224fac9a7310e3d9b54f0265a23976529",
+        "rev": "060b1e07f1dadbdb9ea51fe907939357faa01ea6",
         "type": "github"
       },
       "original": {
@@ -325,11 +325,11 @@
     "homebrew-emacs-plus": {
       "flake": false,
       "locked": {
-        "lastModified": 1797305843,
-        "narHash": "sha256-xb0XO5Ih5CycTGtsRDdbVYvd5WdYh26Ot7jxfy3MOOA=",
+        "lastModified": 1797392213,
+        "narHash": "sha256-2MXQCHrZRyJZ/QOJGSN6YgvFwwFGxCsHXK0MKO3PQo4=",
         "owner": "d12frosted",
         "repo": "homebrew-emacs-plus",
-        "rev": "a08a6258981bd1b550a304d6beb65979afe97dac",
+        "rev": "9a56c32db56b8c4021ae619666e9674bd46c0d9e",
         "type": "github"
       },
       "original": {
@@ -548,15 +548,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1797354826,
-        "narHash": "sha256-d+yuQxiV5zprPvgNiFxfKJLkJuPMkkURJIUQ4nJsJxs=",
+        "lastModified": 1797363168,
+        "narHash": "sha256-znxqeh0XNXpj74DmvJnLoMHgNu3QVClIV9q6FPtA+ec=",
         "owner": "anomalyco",
         "repo": "opencode",
-        "rev": "fedcbb9864d513a425abc421ac15e8c7682f2320",
+        "rev": "b38527ecc12ee64e279e21dcc8af9fad1a2c258b",
         "type": "github"
       },
       "original": {
         "owner": "anomalyco",
+        "ref": "b38527ecc12ee64e279e21dcc8af9fad1a2c258b",
         "repo": "opencode",
         "type": "github"
       }
@@ -568,11 +569,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797349362,
-        "narHash": "sha256-Idea1fR7mttgi/476+epWbqf68qI5HApsgqz6h8snVc=",
+        "lastModified": 1797393393,
+        "narHash": "sha256-aHQ9ir1fdfIKyd8E1jyVEbgBOE9ZMB8nrGcydQPxxtg=",
         "owner": "getpaseo",
         "repo": "paseo",
-        "rev": "9b3fbfe577679e34e991d52f9f05fba40e21ebb4",
+        "rev": "7d693b26d2b0c3b2081168ec07a55592cb523d88",
         "type": "github"
       },
       "original": {
@@ -589,11 +590,11 @@
         "nixpkgs-darwin-x64": "nixpkgs-darwin-x64"
       },
       "locked": {
-        "lastModified": 1797350730,
-        "narHash": "sha256-FgggHCgKo4o/RfCdKk19hSHOF/zy6uKU+gMRqrU4waw=",
+        "lastModified": 1797399157,
+        "narHash": "sha256-MFfwQa1KvVwuj2V0zBZHJCI+u+1HlLpRIx7d6iG2jhA=",
         "owner": "earendil-works",
         "repo": "pi",
-        "rev": "9073d3675ac1ecdc7e3f41b89301a3c59ce05c04",
+        "rev": "4c7594ba98ac1d0026f7cc6d35028d39303b7234",
         "type": "github"
       },
       "original": {
