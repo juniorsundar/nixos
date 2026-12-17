@@ -35,7 +35,9 @@ in
     };
   };
 
-  home.packages = import ../../common/cli-packages.nix pkgs;
+  home.packages = (import ../../common/cli-packages.nix pkgs) ++ [
+    pkgs.obsidian # vault GUI (workhorse has no flatpak; nix keeps it declarative)
+  ];
 
   # The nix CLI lives in the installer's default profile; Ubuntu's
   # /etc/profile.d/nix.sh only adds it for bash login shells, not zsh.
