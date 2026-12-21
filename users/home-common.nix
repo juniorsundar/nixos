@@ -18,6 +18,12 @@
     ".bashrc".source = "${dotfiles}/bash/.bashrc";
     ".bash_aliases".source = "${dotfiles}/bash/.bash_aliases";
     ".fzf-git.sh".source = "${dotfiles}/zsh/.fzf-git.sh";
+
+    # Login shells skip ~/.zshrc, so programs started with a login environment (hc terminals and
+    # their children) only find ~/.local/bin tools such as hc through this file.
+    ".zprofile".text = ''
+      case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
+    '';
   };
 
   # The nix CLI lives in the installer's default profile, which Ubuntu's
