@@ -10,12 +10,10 @@
         networkmanager-openvpn
       ];
 
-      # Keep Tailscale MagicDNS available while letting resolvconf merge in
-      # VPN DNS servers (GlobalProtect pushes 10.161.10.11/12). By default
-      # Tailscale sets itself exclusive in resolvconf, which drops all other
-      # DNS sources.  We disable DNS management on both tailscale instances
-      # and add MagicDNS explicitly via NetworkManager.
-      appendNameservers = [ "100.100.100.100" ];
+      # Hand per-link DNS (incl. GlobalProtect's 10.161.10.11/12) to
+      # systemd-resolved so it can coexist with Tailscale's split DNS for
+      # ts.net instead of fighting over /etc/resolv.conf.
+      dns = "systemd-resolved";
     };
     hostName = "juniorsundar-office";
     # wireless.enable = true;
@@ -27,10 +25,11 @@
     # firewall.allowedTCPPorts = [ 8080 ];
   };
 
-  # Stop the main tailscale from managing DNS (the sidecar already has
-  # --accept-dns=false in its defaults).  Otherwise tailscale's resolvconf
-  # exclusivity blocks the VPN DNS servers pushed via NetworkManager.
-  services.tailscale.extraSetFlags = [ "--accept-dns=false" ];
+  # Tailscale registers MagicDNS (ts.net -> 100.100.100.100) with resolved
+  # as split DNS on tailscale0; the sidecar keeps --accept-dns=false.
+  # Explicit =true because tailscale persists prefs (was previously false).
+  services.resolved.enable = true;
+  services.tailscale.extraSetFlags = [ "--accept-dns=true" ];
 
   services = {
     pipewire.wireplumber = {
