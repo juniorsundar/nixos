@@ -225,7 +225,7 @@
             ./modules/applications/deckcraft.nix
             ./modules/applications/gridcraft.nix
             ./modules/applications/opencode.nix
-            ./modules/applications/pi.nix
+            # ./modules/applications/pi.nix
             ./modules/applications/pichamber.nix
             ./modules/applications/wordcraft.nix
             ./modules/desktop-managers/plasma6.nix
@@ -274,7 +274,7 @@
             ./modules/applications/deckcraft.nix
             ./modules/applications/gridcraft.nix
             ./modules/applications/opencode.nix
-            ./modules/applications/pi.nix
+            # ./modules/applications/pi.nix
             ./modules/applications/pichamber.nix
             ./modules/applications/wordcraft.nix
             ./modules/desktop-managers/plasma6.nix
