@@ -36,6 +36,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    neomacs = {
+      url = "github:eval-exec/neomacs?ref=905644137454838b69c049dd4b3b68104cb7d245";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     ghostty.url = "github:ghostty-org/ghostty?ref=5a4fa5eb335133a856d44c4929dfd7c8ca81cf0e";
 
     homebrew-emacs-plus = {
@@ -81,9 +86,13 @@
   nixConfig = {
     extra-substituters = [
       "https://nix-community.cachix.org"
+      "https://eval-exec.cachix.org"
+      "https://nix-wpe-webkit.cachix.org"
     ];
     extra-trusted-public-keys = [
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+      "eval-exec.cachix.org-1:xvopUI7X7+Vt1gaSsWJ0PQFPP66vs8v5iIaz6boxf64="
+      "nix-wpe-webkit.cachix.org-1:ItCjHkz1Y5QcwqI9cTGNWHzcox4EqcXqKvOygxpwYHE="
     ];
   };
 
@@ -228,6 +237,7 @@
             # ./modules/applications/pi.nix
             ./modules/applications/pichamber.nix
             ./modules/applications/wordcraft.nix
+            ./modules/applications/neomacs.nix
             ./modules/desktop-managers/plasma6.nix
             ./modules/hardware/nvidia.nix
             ./modules/services/cliproxyapi.nix

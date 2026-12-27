@@ -1,7 +1,7 @@
 { pkgs, dotfiles, ... }:
 {
   imports = [
-    ./modules/emacs.nix
+    # ./modules/emacs.nix
   ];
 
   home.username = "juniorsundar";
