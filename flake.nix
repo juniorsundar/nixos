@@ -287,6 +287,7 @@
             # ./modules/applications/pi.nix
             ./modules/applications/pichamber.nix
             ./modules/applications/wordcraft.nix
+            ./modules/applications/neomacs.nix
             ./modules/desktop-managers/plasma6.nix
             ./modules/functionality/sidecar-tailscale.nix
             ./modules/hardware/dual_graphics.nix
