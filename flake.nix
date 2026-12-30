@@ -37,7 +37,7 @@
     };
 
     neomacs = {
-      url = "github:eval-exec/neomacs?ref=905644137454838b69c049dd4b3b68104cb7d245";
+      url = "github:eval-exec/neomacs?ref=709b45fdb4988738c4af893d6edf165e3b793fc4";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
